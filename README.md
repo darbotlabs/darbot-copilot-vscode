@@ -1,83 +1,61 @@
-# Darbot Copilot - Your AI peer programmer
+# Darbot SWE
 
-**[Darbot Copilot](https://code.visualstudio.com/docs/copilot/overview)** is an AI peer programming tool that helps you write code faster and smarter.
+<img src="assets/darbot.png" alt="Darbot ghost logo" width="128" />
 
-Darbot Copilot adapts to your unique needs allowing you to select the best model for your project, customize chat responses with custom instructions, and utilize agent mode for AI-powered, seamlessly integrated peer programming sessions.
+**A coding companion. An open workshop.**
 
-**Sign up for [Darbot Copilot Free](https://github.com/settings/copilot?utm_source=vscode-chat-readme&utm_medium=first&utm_campaign=2025mar-em-MSFT-signup)!**
+Darbot SWE is a community fork of GitHub Copilot Chat for Visual Studio Code. It brings workspace questions, tool-assisted coding, inline edits, and notebook workflows into the editor. This repository contains the extension source and its documentation website.
 
-![Working with Darbot Copilot agent mode to make edits to code in your workspace](https://github.com/darbotlabs/darbot-copilot-vscode/blob/main/images/hero-dark.png?raw=true)
+[Documentation](https://darbotlabs.github.io/darbot-copilot-vscode/) · [Engineering wiki](https://darbotlabs.github.io/darbot-copilot-vscode/wiki/overview/) · [Agent cards](https://darbotlabs.github.io/darbot-copilot-vscode/agents/) · [Presentation](https://darbotlabs.github.io/darbot-copilot-vscode/present/) · [Releases](https://github.com/darbotlabs/darbot-copilot-vscode/releases)
 
-When you install Copilot in Visual Studio Code, you get two extensions:
-* **[Darbot Copilot](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot)** - Provides inline coding suggestions as you type.
-* **[Darbot Copilot Chat](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat)** (this extension) - A companion extension that provides conversational AI assistance.
+## Install the preview
 
-## Getting access to Darbot Copilot
+Download `darbot-swe-0.33.1.vsix` from [GitHub Releases](https://github.com/darbotlabs/darbot-copilot-vscode/releases). Use a separate VS Code profile for this development preview:
 
-Sign up for [Darbot Copilot Free](https://github.com/settings/copilot?utm_source=vscode-chat-readme&utm_medium=second&utm_campaign=2025mar-em-MSFT-signup), or request access from your enterprise admin.
+```powershell
+code --extensions-dir .darbot/extensions --user-data-dir .darbot/profile --install-extension ./darbot-swe-0.33.1.vsix --force
+code --extensions-dir .darbot/extensions --user-data-dir .darbot/profile --enable-proposed-api darbotlabs.copilot-chat .
+```
 
-To access Darbot Copilot, an active Darbot Copilot subscription is required. You can read more about our business and individual offerings at [github.com/features/copilot](https://github.com/features/copilot?utm_source=vscode-chat&utm_medium=readme&utm_campaign=2025mar-em-MSFT-signup).
+The visible product name is **Darbot SWE**. The extension identifier remains `darbotlabs.copilot-chat` for compatibility. This is a VS Code extension; VS Code supplies the surrounding workbench. Hosted features require the applicable provider authentication and access, including a GitHub Copilot plan for Copilot-hosted services. Darbot SWE does not provide a separate subscription or hosted model service.
 
-## AI-powered coding sessions
+See the [quickstart](https://darbotlabs.github.io/darbot-copilot-vscode/docs/getting-started/) for compatibility and setup details.
 
-**Start an AI-powered coding session tailored to your workflow**. Copilot Edits allows you to quickly iterate on code changes directly in the editor, across multiple files using natural language. For a more autonomous peer programmer experience,
-[agent mode](https://aka.ms/vscode-copilot-agent) performs multi-step coding tasks at your command. It automatically handles compile and lint errors, monitors terminal and test output, and iterates until the task is complete. [Edit mode](https://aka.ms/vscode-copilot-edit) offers a conversational, step-by-step coding experience. Engage in multi-turn chat conversations while Copilot applies edits directly to your codebase, allowing you to review changes in context and maintain full control.
+## Build from source
 
-![Agent mode in Copilot Chat creating a new Vue application](https://github.com/darbotlabs/darbot-copilot-vscode/blob/main/images/agent-mode-readme.gif?raw=true)
+Follow the runtime requirements in `.nvmrc` and `package.json`, then use the existing build scripts:
 
-## Code suggestions in the editor
+```powershell
+npm ci
+npm run build
+npm run typecheck
+npm run test:unit -- --run
+npm run package -- --allow-package-secrets sendgrid --out .build/darbot-swe-0.33.1.vsix
+```
 
-**Automatically receive code suggestions in the editor** from [completions](https://aka.ms/vscode-completions) and [next edit suggestions](https://aka.ms/vscode-nes) to help you write code faster. Code completions provide suggestions at the current location, tailored to your coding style and your existing code. Copilot next edit suggestions (Copilot NES) takes it a step further and predicts what and where your next logical code change will be. Use the Tab key to navigate and accept changes in quick succession.
+The narrow `sendgrid` packaging exception matches the existing release pipeline's false positive handling. Keep normal dependency collection enabled so the TypeScript server plugin is included. See [CONTRIBUTING.md](CONTRIBUTING.md) and the [development guide](https://darbotlabs.github.io/darbot-copilot-vscode/docs/development/) for integration tests, native dependencies, and launch configurations.
 
-![Copilot next edit suggestions](https://code.visualstudio.com/assets/docs/copilot/inline-suggestions/nes-point.gif)
+## Documentation and wiki
 
-## Ask and learn about your code with chat
+The Docusaurus website lives in `website/`. Guides, the engineering wiki, eight capability cards, topic search, and a keyboard-driven presentation are versioned alongside the code.
 
-**Ask Copilot for help with any task or question** in the [Chat view](https://aka.ms/vscode-chat), bringing in code from your current files. Rather than giving you a generic answer, it can give answers that are relevant for your codebase using information provided by [participants](https://aka.ms/vscode-chat-participants), [variables](https://aka.ms/vscode-chat-variables), and [slash commands](https://aka.ms/vscode-chat-commands).
+```powershell
+cd website
+npm ci
+npm run build
+npm start
+```
 
-![Using the workspace chat participant](https://github.com/darbotlabs/darbot-copilot-vscode/blob/main/images/participants-workspace.gif?raw=true)
+GitHub Actions deploys the site to [GitHub Pages](https://darbotlabs.github.io/darbot-copilot-vscode/) on changes to `website/` on `main`. See [website/README.md](website/README.md) for content ownership and deployment details.
 
-**Apply Copilot's AI suggestions directly to your code** using [Inline chat](https://aka.ms/vscode-inline-chat), staying in the flow. Need help with refactoring a method, adding error handling, or explaining a complex algorithm - just launch Copilot in the editor!
+## Preview status
 
-![Inline chat in VS Code](https://code.visualstudio.com/assets/docs/copilot/copilot-chat/inline-chat-question-example.png)
+The November 29, 2026 local review recorded 3,485 passing unit tests (79 skipped), 92 passing extension integration tests (7 pending), three passing typecheck targets, and successful packaging, isolated installation, and UI launch. These are recorded results, not live CI badges.
 
-### Supported languages and frameworks
+Authenticated hosted responses remain unverified. Full lint has an existing formatting backlog, and Claude sessions have a known participant-registration issue. Read the [validation status and limitations](https://darbotlabs.github.io/darbot-copilot-vscode/docs/status/) before relying on the preview.
 
-Darbot Copilot works on any language, including Java, PHP, Python, JavaScript, Ruby, Go, C#, or C++. Because it’s been trained on languages in public repositories, it works for most popular languages, libraries and frameworks.
+## Contribute and license
 
-### Version compatibility
+Start with [CONTRIBUTING.md](CONTRIBUTING.md), keep patches focused, and include the commands and results used to validate them. Report reproducible issues in the [issue tracker](https://github.com/darbotlabs/darbot-copilot-vscode/issues).
 
-As Copilot Chat releases in lockstep with VS Code due to its deep UI integration, every new version of Copilot Chat is only compatible with the latest and newest release of VS Code. This means that if you are using an older version of VS Code, you will not be able to use the latest Copilot Chat.
-
-Only the latest Copilot Chat versions will use the latest models provided by the Copilot service, as even minor model upgrades require prompt changes and fixes in the extension. An older version of Copilot Chat will still use the latest version of Copilot completions.
-
-### Privacy and preview terms
-
-By using Copilot Chat you agree to [Darbot Copilot chat preview terms](https://docs.github.com/en/early-access/copilot/github-copilot-chat-technical-preview-license-terms). Review the [transparency note](https://aka.ms/CopilotChatTransparencyNote) to understand about usage, limitations and ways to improve Copilot Chat during the technical preview.
-
-Your code is yours. We follow responsible practices in accordance with our [Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement) to ensure that your code snippets will not be used as suggested code for other users of Darbot Copilot.
-
-To get the latest security fixes, please use the latest version of the Copilot extension and VS Code.
-
-### Resources & next steps
-* **Sign up for [Darbot Copilot Free](https://github.com/settings/copilot?utm_source=vscode-chat-readme&utm_medium=third&utm_campaign=2025mar-em-MSFT-signup)**
-    * If you're using Copilot for your business, check out [Copilot Business](https://docs.github.com/en/copilot/copilot-business/about-github-copilot-business) and [Copilot Enterprise](https://docs.github.com/en/copilot/github-copilot-enterprise/overview/about-github-copilot-enterprise)
-* **[Get started with Copilot in VS Code tutorial](https://code.visualstudio.com/docs/copilot/getting-started)**
-* **[Copilot Chat quickstart video](https://www.youtube.com/watch?v=3surPGP7_4o)** to learn Copilot Chat in less than 4 minutes
-* **[VS Code Copilot Series on YouTube](https://www.youtube.com/playlist?list=PLj6YeMhvp2S5_hvBl2SE-7YCHYlLQ0bPt)**
-* **[FAQ](https://code.visualstudio.com/docs/copilot/faq)**
-* **[Feedback](https://github.com/darbotlabs/darbot-copilot-vscode/issues)**: We'd love to get your help in making Darbot Copilot better!
-
-## Data and telemetry
-
-The Darbot Copilot Extension for Visual Studio Code collects usage data and sends it to Microsoft to help improve our products and services. Read our [privacy statement](https://privacy.microsoft.com/privacystatement) to learn more. This extension respects the `telemetry.telemetryLevel` setting which you can learn more about at https://code.visualstudio.com/docs/supporting/faq#_how-to-disable-telemetry-reporting.
-
-## Trademarks
-
-This project may contain trademarks or logos for projects, products, or services. Authorized use of Microsoft trademarks or logos is subject to and must follow Microsoft's Trademark & Brand Guidelines. Use of Microsoft trademarks or logos in modified versions of this project must not cause confusion or imply Microsoft sponsorship. Any use of third-party trademarks or logos are subject to those third-party's policies.
-
-## License
-
-Copyright (c) Microsoft Corporation. All rights reserved.
-
-Licensed under the [MIT](LICENSE.txt) license.
+Licensed under [MIT](LICENSE.txt). Upstream copyrights and third-party notices are retained. Darbot SWE is not affiliated with or endorsed by GitHub or Microsoft.

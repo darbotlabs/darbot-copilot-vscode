@@ -270,7 +270,8 @@ const typeScriptServerPluginBuildOptions = {
 } satisfies esbuild.BuildOptions;
 
 async function main() {
-	if (!isDev) {
+	// Release pipelines opt in; ordinary builds must preserve npm scripts and dependencies.
+	if (!isDev && process.argv.includes('--patch-package-json')) {
 		applyPackageJsonPatch(isPreRelease);
 	}
 

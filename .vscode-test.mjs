@@ -36,7 +36,8 @@ export default defineConfig({
 			? '/dist/sanity-test-extension.js'
 			: '/dist/test-extension.js'),
 	version: isRecoveryBuild ? 'stable' : 'insiders-unreleased',
-	launchArgs: ['--disable-extensions', '--profile-temp'],
+	useInstallation: process.env.VSCODE_TEST_EXECUTABLE ? { fromPath: process.env.VSCODE_TEST_EXECUTABLE } : undefined,
+	launchArgs: ['--disable-extensions', '--profile-temp', '--enable-proposed-api', `${pkg.publisher}.${pkg.name}`],
 	mocha: {
 		ui: 'tdd',
 		color: true,

@@ -116,7 +116,7 @@ export class ContextKeysContribution extends Disposable {
 			const message =
 				reason === 'GitHubLoginFailed'
 					? SESSION_LOGIN_MESSAGE
-					: `Darbot Copilot could not connect to server. Extension activation failed: "${reason}"`;
+					: `Darbot SWE could not connect to server. Extension activation failed: "${reason}"`;
 			this._logService.error(message);
 		}
 

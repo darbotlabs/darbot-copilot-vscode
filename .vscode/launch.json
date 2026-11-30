@@ -4,9 +4,10 @@
 		{
 			"type": "extensionHost",
 			"request": "launch",
-			"name": "Launch Copilot Extension",
+			"name": "Launch Darbot SWE Extension",
 			"runtimeExecutable": "${execPath}",
 			"args": [
+				"--enable-proposed-api=darbotlabs.copilot-chat",
 				"--extensionDevelopmentPath=${workspaceFolder}"
 			],
 			"smartStep": true,
@@ -27,9 +28,10 @@
 		{
 			"type": "extensionHost",
 			"request": "launch",
-			"name": "Launch Copilot Extension - Watch Mode",
+			"name": "Launch Darbot SWE Extension - Watch Mode",
 			"runtimeExecutable": "${execPath}",
 			"args": [
+				"--enable-proposed-api=darbotlabs.copilot-chat",
 				"--extensionDevelopmentPath=${workspaceFolder}"
 			],
 			"smartStep": true,
@@ -50,7 +52,7 @@
 		{
 			"type": "node",
 			"request": "launch",
-			"name": "Launch Copilot Extension - Watch Mode - Code OSS",
+			"name": "Launch Darbot SWE Extension - Watch Mode - Code OSS",
 			"runtimeExecutable": "${workspaceFolder}/../vscode/scripts/code.sh",
 			"windows": {
 				"runtimeExecutable": "${workspaceFolder}/../vscode/scripts/code.bat",
@@ -58,6 +60,7 @@
 
 			"attachSimplePort": 5870,
 			"args": [
+				"--enable-proposed-api=darbotlabs.copilot-chat",
 				"--extensionDevelopmentPath=${workspaceFolder}",
 			],
 			"smartStep": true,
@@ -265,9 +268,10 @@
 		{
 			"type": "extensionHost",
 			"request": "launch",
-			"name": "Launch Copilot Extension - TS Server in Debug Mode",
+			"name": "Launch Darbot SWE Extension - TS Server in Debug Mode",
 			"runtimeExecutable": "${execPath}",
 			"args": [
+				"--enable-proposed-api=darbotlabs.copilot-chat",
 				"--extensionDevelopmentPath=${workspaceFolder}"
 			],
 			"smartStep": true,

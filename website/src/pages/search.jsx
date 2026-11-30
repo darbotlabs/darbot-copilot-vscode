@@ -1,0 +1,5 @@
+import React, {useState} from 'react';
+import Layout from '@theme/Layout';
+import Link from '@docusaurus/Link';
+import {catalog} from '../data/catalog';
+export default function Search(){const [query,setQuery]=useState('');const results=catalog.filter(row=>row.join(' ').toLowerCase().includes(query.toLowerCase()));return <Layout title="Search the workshop"><main className="container page-main search-page"><header className="page-heading"><div className="eyebrow">FIND YOUR WAY</div><h1>Search the workshop.</h1><p>Search page titles and topics across the docs, wiki, and capability catalog.</p></header><label className="search-label">Search documentation<input autoComplete="off" type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Build, prompts, installation…"/></label><p aria-live="polite">{results.length} pages found</p><div className="search-results">{results.map(([title,to,group,description])=><Link className="search-result" key={to} to={to}><span>{group}</span><h2>{title}</h2><p>{description}</p></Link>)}</div>{!results.length&&<p>No matching pages. Try a broader topic such as “build” or “agent”.</p>}</main></Layout>}

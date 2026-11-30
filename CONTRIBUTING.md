@@ -73,12 +73,22 @@ Please include the following with each issue:
 - (Windows) Visual Studio Build Tools >=2019 - for building with node-gyp [see node-gyp docs](https://github.com/nodejs/node-gyp?tab=readme-ov-file#on-windows)
 
 ### First-time setup
-- on Windows you need to run `Set-ExecutionPolicy Unrestricted` as admin in Powershell.
-- `npm install`
-- `npm run get_token`
-- Then you can run the build task with `cmd+shift+B`, or just start the "Launch Copilot Extension - Watch Mode" launch config to start the build then start debugging the extension.
+- Use `npm ci` for a reproducible clean dependency install. On Windows, `npm.cmd` works without changing the machine execution policy.
+- `npm run build` bundles the extension without changing the source manifest. `npm run typecheck` checks all three TypeScript targets.
+- `npm run get_token` is interactive GitHub authentication for service-backed simulations; it is not required for building or offline unit tests.
+- Then you can run the build task with `cmd+shift+B`, or just start the "Launch Darbot SWE Extension - Watch Mode" launch config to start the build then start debugging the extension.
 
-**Tip:** If "Launch Copilot Extension - Watch Mode" doesn't work for you, try using the "Launch Copilot Extension" debug configuration instead.
+**Tip:** If "Launch Darbot SWE Extension - Watch Mode" doesn't work for you, try using the "Launch Darbot SWE Extension" debug configuration instead.
+
+### Local packaging and launch
+
+Run `npm run build`, then `npm run package -- --allow-package-secrets sendgrid --out .build/darbot-copilot.vsix`. This uses the same narrow exception as the release pipelines for minified `SG.prototype` false positives. Keep dependency collection enabled so the TypeScript server plugin is included. Runtime assets are bundled or copied into `dist` by the existing build and postinstall scripts.
+Install into an isolated extension directory with `code --extensions-dir .build/review-extensions --user-data-dir .build/review-profile --install-extension .build/darbot-copilot.vsix`.
+Launch with `code --new-window --extensions-dir .build/review-extensions --user-data-dir .build/review-profile --enable-proposed-api darbotlabs.copilot-chat`.
+The explicit proposal flag enables development APIs; it does not guarantee compatibility when VS Code has changed or removed those APIs. Check extension-host logs before treating a visible Chat pane as a successful activation. GitHub authentication is needed to exercise hosted Copilot responses.
+
+Release pipelines use `npm run build -- --patch-package-json` (plus `--prerelease` for prereleases) to strip development metadata in their disposable checkout. Do not use that option for normal local builds.
+Public settings retain the `github.copilot.chat.*` identifiers used by the configuration service; Darbot branding is independent of those identifiers.
 
 **Note:** Setup and running under Windows Subsystem for Linux (WSL) is supported by following the [VS Code setup instructions](https://github.com/microsoft/vscode/wiki/Selfhosting-on-Windows-WSL).
 
@@ -96,6 +106,8 @@ There are also integration tests that run within VS Code itself:
 ```
 npm run test:extension
 ```
+
+To use an existing VS Code installation instead of downloading Insiders, set `VSCODE_TEST_EXECUTABLE` to its full executable path before running the same command. The test launcher enables proposed APIs for the manifest's publisher and extension name. A passing integration suite does not validate authenticated Copilot service requests.
 
 Finally, there are **simulation tests**. These tests reach out to Copilot API endpoints, invoke LLMs and require expensive computations to run. Each test runs 10 times, to accommodate for the stochastic nature of LLMs themselves. The results of all runs of all tests are snapshotted in the baseline file, [`test/simulation/baseline.json`](test/simulation/baseline.json), which encodes the quality of the test suite at any given point in time.
 
@@ -242,7 +254,7 @@ Here are some examples of code that will not be supported in web worker extensio
 * dependencies to other extensions that are unsupported in the web (for example `vscode.Git` extension)
 
 Running the extension out of sources in their runtimes:
-* `node`: just use the launch configuration ("Launch Copilot Extension")
+* `node`: just use the launch configuration ("Launch Darbot SWE Extension")
 * `web`
   * ensure an entry `"browser": "./dist/web"` in `package.json`
   * run `npm run web`

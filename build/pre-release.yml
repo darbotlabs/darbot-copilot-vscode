@@ -112,7 +112,7 @@ extends:
         condition: and(succeeded(), eq(${{ parameters.mixinCompletionsCore }}, true))
         displayName: Mixin the completions core repo
 
-      - script: npm run build -- --prerelease
+      - script: npm run build -- --prerelease --patch-package-json
         displayName: npm run build
 
     # testPlatforms:

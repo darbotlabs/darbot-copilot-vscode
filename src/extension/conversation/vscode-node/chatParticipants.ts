@@ -9,6 +9,7 @@ import { IChatQuotaService } from '../../../platform/chat/common/chatQuotaServic
 import { IInteractionService } from '../../../platform/chat/common/interactionService';
 import { ConfigKey, IConfigurationService } from '../../../platform/configuration/common/configurationService';
 import { IEndpointProvider } from '../../../platform/endpoint/common/endpointProvider';
+import { IVSCodeExtensionContext } from '../../../platform/extContext/common/extensionContext';
 import { IOctoKitService } from '../../../platform/github/common/githubService';
 import { IExperimentationService } from '../../../platform/telemetry/common/nullExperimentationService';
 import { Event, Relay } from '../../../util/vs/base/common/event';
@@ -67,6 +68,7 @@ class ChatAgents implements IDisposable {
 		@IChatQuotaService private readonly _chatQuotaService: IChatQuotaService,
 		@IConfigurationService private readonly configurationService: IConfigurationService,
 		@IExperimentationService private readonly experimentationService: IExperimentationService,
+		@IVSCodeExtensionContext private readonly extensionContext: IVSCodeExtensionContext,
 	) { }
 
 	dispose() {
@@ -165,7 +167,7 @@ class ChatAgents implements IDisposable {
 
 	private registerEditingAgent(): IDisposable {
 		const editingAgent = this.createAgent(editingSessionAgentName, Intent.Edit);
-		editingAgent.iconPath = new vscode.ThemeIcon('copilot');
+		editingAgent.iconPath = URI.joinPath(this.extensionContext.extensionUri, 'assets', 'copilot.png');
 		editingAgent.additionalWelcomeMessage = this.additionalWelcomeMessage;
 		editingAgent.titleProvider = this.instantiationService.createInstance(ChatTitleProvider);
 		return editingAgent;
@@ -173,14 +175,14 @@ class ChatAgents implements IDisposable {
 
 	private registerEditingAgentEditor(): IDisposable {
 		const editingAgent = this.createAgent(editingSessionAgentEditorName, Intent.Edit);
-		editingAgent.iconPath = new vscode.ThemeIcon('copilot');
+		editingAgent.iconPath = URI.joinPath(this.extensionContext.extensionUri, 'assets', 'copilot.png');
 		editingAgent.additionalWelcomeMessage = this.additionalWelcomeMessage;
 		return editingAgent;
 	}
 
 	private registerEditingAgent2(): IDisposable {
 		const editingAgent = this.createAgent(editingSessionAgent2Name, Intent.Edit2);
-		editingAgent.iconPath = new vscode.ThemeIcon('copilot');
+		editingAgent.iconPath = URI.joinPath(this.extensionContext.extensionUri, 'assets', 'copilot.png');
 		editingAgent.additionalWelcomeMessage = this.additionalWelcomeMessage;
 		editingAgent.titleProvider = this.instantiationService.createInstance(ChatTitleProvider);
 		return editingAgent;
@@ -188,7 +190,7 @@ class ChatAgents implements IDisposable {
 
 	private registerEditsAgent(): IDisposable {
 		const editingAgent = this.createAgent(editsAgentName, Intent.Agent);
-		editingAgent.iconPath = new vscode.ThemeIcon('tools');
+		editingAgent.iconPath = URI.joinPath(this.extensionContext.extensionUri, 'assets', 'copilot.png');
 		editingAgent.additionalWelcomeMessage = this.additionalWelcomeMessage;
 		editingAgent.titleProvider = this.instantiationService.createInstance(ChatTitleProvider);
 		return editingAgent;
@@ -202,7 +204,7 @@ class ChatAgents implements IDisposable {
 			return Intent.Unknown;
 		};
 		const defaultAgent = this.createAgent(defaultAgentName, intentGetter);
-		defaultAgent.iconPath = new vscode.ThemeIcon('copilot');
+		defaultAgent.iconPath = URI.joinPath(this.extensionContext.extensionUri, 'assets', 'copilot.png');
 		this.initDefaultAgentRequestorProps(defaultAgent);
 
 		defaultAgent.helpTextPrefix = vscode.l10n.t('You can ask me general programming questions, or chat with the following participants which have specialized expertise and can perform actions:');
@@ -215,7 +217,7 @@ class ChatAgents implements IDisposable {
 
 You can also ask me questions about your editor selection by [starting an inline chat session](command:inlineChat.start).
 
-Learn more about [Darbot Copilot](https://docs.github.com/copilot/using-darbot-copilot/getting-started-with-darbot-copilot?tool=vscode&utm_source=editor&utm_medium=chat-panel&utm_campaign=2024q3-em-MSFT-getstarted) in [Visual Studio Code](https://code.visualstudio.com/docs/copilot/overview). Or explore the [Copilot walkthrough](command:github.copilot.open.walkthrough).`,
+Learn more about [Darbot SWE](https://docs.github.com/copilot/using-darbot-copilot/getting-started-with-darbot-copilot?tool=vscode&utm_source=editor&utm_medium=chat-panel&utm_campaign=2024q3-em-MSFT-getstarted) in [Visual Studio Code](https://code.visualstudio.com/docs/copilot/overview). Or explore the [Copilot walkthrough](command:github.copilot.open.walkthrough).`,
 			comment: "{Locked='](command:inlineChat.start)'}"
 		});
 		const markdownString = new vscode.MarkdownString(helpPostfix);
@@ -231,28 +233,28 @@ Learn more about [Darbot Copilot](https://docs.github.com/copilot/using-darbot-c
 
 	private registerEditorDefaultAgent(): IDisposable {
 		const defaultAgent = this.createAgent(editorAgentName, Intent.Editor);
-		defaultAgent.iconPath = new vscode.ThemeIcon('copilot');
+		defaultAgent.iconPath = URI.joinPath(this.extensionContext.extensionUri, 'assets', 'copilot.png');
 
 		return defaultAgent;
 	}
 
 	private registerNotebookEditorDefaultAgent(): IDisposable {
 		const defaultAgent = this.createAgent('notebook', Intent.Editor);
-		defaultAgent.iconPath = new vscode.ThemeIcon('copilot');
+		defaultAgent.iconPath = URI.joinPath(this.extensionContext.extensionUri, 'assets', 'copilot.png');
 
 		return defaultAgent;
 	}
 
 	private registerNotebookDefaultAgent(): IDisposable {
 		const defaultAgent = this.createAgent(notebookEditorAgentName, Intent.notebookEditor);
-		defaultAgent.iconPath = new vscode.ThemeIcon('copilot');
+		defaultAgent.iconPath = URI.joinPath(this.extensionContext.extensionUri, 'assets', 'copilot.png');
 
 		return defaultAgent;
 	}
 
 	private registerReplayAgent(): IDisposable {
 		const defaultAgent = this.createAgent('chatReplay', Intent.ChatReplay);
-		defaultAgent.iconPath = new vscode.ThemeIcon('copilot');
+		defaultAgent.iconPath = URI.joinPath(this.extensionContext.extensionUri, 'assets', 'copilot.png');
 
 		return defaultAgent;
 	}

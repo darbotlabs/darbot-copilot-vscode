@@ -28,7 +28,7 @@ export class ReviewServiceImpl implements IReviewService {
 	private _repositoryDisposables = new DisposableStore();
 	private _reviewDiffReposString: string | undefined;
 	private _diagnosticCollection: vscode.DiagnosticCollection | undefined;
-	private _commentController = vscode.comments.createCommentController('darbot-copilot-review', 'Darbot Copilot Review');
+	private _commentController = vscode.comments.createCommentController('darbot-copilot-review', 'Darbot SWE Review');
 	private _comments: InternalComment[] = [];
 	private _monitorActiveThread: any | undefined;
 	private _activeThread: vscode.CommentThread | undefined;
@@ -170,7 +170,7 @@ export class ReviewServiceImpl implements IReviewService {
 				body: typeof comment.body === 'string' ? `${comment.body}${change}${appendText}` : new vscode.MarkdownString(`${comment.body.value}${change}${appendText}`),
 				mode: vscode.CommentMode.Preview,
 				author: {
-					name: l10n.t('Darbot Copilot'),
+					name: l10n.t('Darbot SWE'),
 					iconPath: URI.joinPath(this._contextService.extensionUri, 'assets', 'copilot.png'),
 				},
 			}

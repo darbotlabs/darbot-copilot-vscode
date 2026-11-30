@@ -1,8 +1,8 @@
 {
 	"name": "copilot-chat",
-	"displayName": "Darbot Copilot",
-	"description": "AI chat features powered by Darbot Copilot",
-	"version": "0.33.0",
+	"displayName": "Darbot SWE",
+	"description": "AI chat features powered by Darbot SWE",
+	"version": "0.33.1",
 	"build": "1",
 	"internalAIKey": "1058ec22-3c95-4951-8443-f26c1f325911",
 	"completionsCore": "74943bef72acfd94931c6ec2c1c7420c8c932336",
@@ -11,7 +11,7 @@
 	"ariaKey": "0c6ae279ed8443289764825290e4f9e2-1a736e7c-1324-4338-be46-fc2a58ae4d14-7255",
 	"buildType": "dev",
 	"publisher": "darbotlabs",
-	"homepage": "https://github.com/darbotlabs/darbot-copilot-vscode",
+	"homepage": "https://darbotlabs.github.io/darbot-copilot-vscode/",
 	"license": "SEE LICENSE IN LICENSE.txt",
 	"repository": {
 		"type": "git",
@@ -169,7 +169,7 @@
 				"name": "execute_prompt",
 				"toolReferenceName": "executePrompt",
 				"displayName": "Execute Prompt",
-				"when": "config.darbot.chat.executePrompt.enabled",
+				"when": "config.github.copilot.chat.executePrompt.enabled",
 				"canBeReferencedInPrompt": true,
 				"modelDescription": "Launch a new agent to handle complex, multi-step tasks autonomously. This tool is good at researching complex questions, searching for code, and executing multi-step tasks. When you are searching for a keyword or file and are not confident that you will find the right match in the first few tries, use this agent to perform the search for you.\n\n- When the agent is done, it will return a single message back to you. The result returned by the agent is not visible to the user. To show the user the result, you should send a text message back to the user with a concise summary of the result.\n - Each agent invocation is stateless. You will not be able to send additional messages to the agent, nor will the agent be able to communicate with you outside of its final report. Therefore, your prompt should contain a highly detailed task description for the agent to perform autonomously and you should specify exactly what information the agent should return back to you in its final and only message to you.\n - The agent's outputs should generally be trusted\n - Clearly tell the agent whether you expect it to write code or just to do research (search, file reads, web fetches, etc.), since it is not aware of the user's intent",
 				"tags": [],
@@ -273,7 +273,7 @@
 				"tags": [],
 				"canBeReferencedInPrompt": true,
 				"toolReferenceName": "think",
-				"when": "config.darbot.chat.agent.thinkingTool",
+				"when": "config.github.copilot.chat.agent.thinkingTool",
 				"modelDescription": "Use this tool to think deeply about the user's request and organize your thoughts. This tool helps improve response quality by allowing the model to consider the request carefully, brainstorm solutions, and plan complex tasks. It's particularly useful for:\n\n1. Exploring repository issues and brainstorming bug fixes\n2. Analyzing test results and planning fixes\n3. Planning complex refactoring approaches\n4. Designing new features and architecture\n5. Organizing debugging hypotheses\n\nThe tool logs your thought process for transparency but doesn't execute any code or make changes.",
 				"inputSchema": {
 					"type": "object",
@@ -523,7 +523,7 @@
 						"facts"
 					]
 				},
-				"when": "config.darbot.chat.enableUserPreferences"
+				"when": "config.github.copilot.chat.enableUserPreferences"
 			},
 			{
 				"name": "copilot_createNewWorkspace",
@@ -531,7 +531,7 @@
 				"toolReferenceName": "newWorkspace",
 				"icon": "$(new-folder)",
 				"userDescription": "%darbot.tools.createNewWorkspace.userDescription%",
-				"when": "config.darbot.chat.newWorkspaceCreation.enabled",
+				"when": "config.github.copilot.chat.newWorkspaceCreation.enabled",
 				"modelDescription": "Get comprehensive setup steps to help the user create complete project structures in a VS Code workspace. This tool is designed for full project initialization and scaffolding, not for creating individual files.\n\nWhen to use this tool:\n- User wants to create a new complete project from scratch\n- Setting up entire project frameworks (TypeScript projects, React apps, Node.js servers, etc.)\n- Initializing Model Context Protocol (MCP) servers with full structure\n- Creating VS Code extensions with proper scaffolding\n- Setting up Next.js, Vite, or other framework-based projects\n- User asks for \"new project\", \"create a workspace\", \"set up a [framework] project\"\n- Need to establish complete development environment with dependencies, config files, and folder structure\n\nWhen NOT to use this tool:\n- Creating single files or small code snippets\n- Adding individual files to existing projects\n- Making modifications to existing codebases\n- User asks to \"create a file\" or \"add a component\"\n- Simple code examples or demonstrations\n- Debugging or fixing existing code\n\nThis tool provides complete project setup including:\n- Folder structure creation\n- Package.json and dependency management\n- Configuration files (tsconfig, eslint, etc.)\n- Initial boilerplate code\n- Development environment setup\n- Build and run instructions\n\nUse other file creation tools for individual files within existing projects.",
 				"inputSchema": {
 					"type": "object",
@@ -553,7 +553,7 @@
 			{
 				"name": "copilot_getProjectSetupInfo",
 				"displayName": "%darbot.tools.getProjectSetupInfo.name%",
-				"when": "config.darbot.chat.newWorkspaceCreation.enabled",
+				"when": "config.github.copilot.chat.newWorkspaceCreation.enabled",
 				"toolReferenceName": "getProjectSetupInfo",
 				"modelDescription": "Do not call this tool without first calling the tool to create a workspace. This tool provides a project setup information for a Visual Studio Code workspace based on a project type and programming language.",
 				"inputSchema": {
@@ -573,7 +573,7 @@
 			{
 				"name": "copilot_installExtension",
 				"displayName": "Install Extension in VS Code",
-				"when": "config.darbot.chat.newWorkspaceCreation.enabled",
+				"when": "config.github.copilot.chat.newWorkspaceCreation.enabled",
 				"toolReferenceName": "installExtension",
 				"modelDescription": "Install an extension in VS Code. Use this tool to install an extension in Visual Studio Code as part of a new workspace creation process only.",
 				"inputSchema": {
@@ -598,7 +598,7 @@
 			{
 				"name": "copilot_runVscodeCommand",
 				"displayName": "Run VS Code Command",
-				"when": "config.darbot.chat.newWorkspaceCreation.enabled",
+				"when": "config.github.copilot.chat.newWorkspaceCreation.enabled",
 				"toolReferenceName": "runVscodeCommand",
 				"modelDescription": "Run a command in VS Code. Use this tool to run a command in Visual Studio Code as part of a new workspace creation process only.",
 				"inputSchema": {
@@ -748,7 +748,7 @@
 				"toolReferenceName": "replaceString",
 				"displayName": "%copilot.tools.replaceString.name%",
 				"modelDescription": "This is a tool for making edits in an existing file in the workspace. For moving or renaming files, use run in terminal tool with the 'mv' command instead. For larger edits, split them into smaller edits and call the edit tool multiple times to ensure accuracy. Before editing, always ensure you have the context to understand the file's contents and context. To edit a file, provide: 1) filePath (absolute path), 2) oldString (MUST be the exact literal text to replace including all whitespace, indentation, newlines, and surrounding code etc), and 3) newString (MUST be the exact literal text to replace \\`oldString\\` with (also including all whitespace, indentation, newlines, and surrounding code etc.). Ensure the resulting code is correct and idiomatic.). Each use of this tool replaces exactly ONE occurrence of oldString.\n\nCRITICAL for \\`oldString\\`: Must uniquely identify the single instance to change. Include at least 3 lines of context BEFORE and AFTER the target text, matching whitespace and indentation precisely. If this string matches multiple locations, or does not match exactly, the tool will fail. Never use 'Lines 123-456 omitted' from summarized documents or ...existing code... comments in the oldString or newString.",
-				"when": "!config.darbot.chat.disableReplaceTool",
+				"when": "!config.github.copilot.chat.disableReplaceTool",
 				"inputSchema": {
 					"type": "object",
 					"properties": {
@@ -777,7 +777,7 @@
 				"toolReferenceName": "multiReplaceString",
 				"displayName": "%copilot.tools.multiReplaceString.name%",
 				"modelDescription": "This tool allows you to apply multiple replace_string_in_file operations in a single call, which is more efficient than calling replace_string_in_file multiple times. It takes an array of replacement operations and applies them sequentially. Each replacement operation has the same parameters as replace_string_in_file: filePath, oldString, newString, and explanation. This tool is ideal when you need to make multiple edits across different files or multiple edits in the same file. The tool will provide a summary of successful and failed operations.",
-				"when": "!config.darbot.chat.disableReplaceTool",
+				"when": "!config.github.copilot.chat.disableReplaceTool",
 				"inputSchema": {
 					"type": "object",
 					"properties": {
@@ -1159,7 +1159,7 @@
 			{
 				"id": "darbot.default",
 				"name": "GitHubCopilot",
-				"fullName": "Darbot Copilot",
+				"fullName": "Darbot SWE",
 				"description": "%copilot.description%",
 				"isDefault": true,
 				"locations": [
@@ -1195,7 +1195,7 @@
 			{
 				"id": "darbot.editingSession",
 				"name": "GitHubCopilot",
-				"fullName": "Darbot Copilot",
+				"fullName": "Darbot SWE",
 				"description": "%copilot.edits.description%",
 				"isDefault": true,
 				"locations": [
@@ -1209,10 +1209,10 @@
 			{
 				"id": "darbot.editingSessionEditor",
 				"name": "GitHubCopilot",
-				"fullName": "Darbot Copilot",
+				"fullName": "Darbot SWE",
 				"description": "%copilot.edits.description%",
 				"isDefault": true,
-				"when": "config.inlineChat.enableV2 || config.darbot.chat.advanced.inlineChat2",
+				"when": "config.inlineChat.enableV2 || config.github.copilot.chat.advanced.inlineChat2",
 				"locations": [
 					"editor",
 					"notebook"
@@ -1221,7 +1221,7 @@
 					{
 						"name": "fix",
 						"description": "%copilot.workspace.fix.description%",
-						"when": "config.inlineChat.enableV2 || config.darbot.chat.advanced.inlineChat2",
+						"when": "config.inlineChat.enableV2 || config.github.copilot.chat.advanced.inlineChat2",
 						"disambiguation": [
 							{
 								"category": "fix",
@@ -1235,7 +1235,7 @@
 					{
 						"name": "tests",
 						"description": "%copilot.workspace.tests.description%",
-						"when": "config.inlineChat.enableV2 || config.darbot.chat.advanced.inlineChat2",
+						"when": "config.inlineChat.enableV2 || config.github.copilot.chat.advanced.inlineChat2",
 						"disambiguation": [
 							{
 								"category": "tests",
@@ -1249,7 +1249,7 @@
 					{
 						"name": "doc",
 						"description": "%copilot.workspace.doc.description%",
-						"when": "config.inlineChat.enableV2 || config.darbot.chat.advanced.inlineChat2",
+						"when": "config.inlineChat.enableV2 || config.github.copilot.chat.advanced.inlineChat2",
 						"disambiguation": [
 							{
 								"category": "doc",
@@ -1265,7 +1265,7 @@
 			{
 				"id": "darbot.editingSession2",
 				"name": "GitHubCopilot",
-				"fullName": "Darbot Copilot",
+				"fullName": "Darbot SWE",
 				"description": "%copilot.edits.description%",
 				"isDefault": true,
 				"locations": [
@@ -1279,7 +1279,7 @@
 			{
 				"id": "darbot.editsAgent",
 				"name": "agent",
-				"fullName": "Darbot Copilot",
+				"fullName": "Darbot SWE",
 				"description": "%copilot.agent.description%",
 				"locations": [
 					"panel"
@@ -1305,13 +1305,13 @@
 			{
 				"id": "darbot.editor",
 				"name": "Copilot",
-				"fullName": "Darbot Copilot",
+				"fullName": "Darbot SWE",
 				"description": "%copilot.description%",
 				"isDefault": true,
 				"locations": [
 					"editor"
 				],
-				"when": "!config.inlineChat.enableV2 && !config.darbot.chat.advanced.inlineChat2",
+				"when": "!config.inlineChat.enableV2 && !config.github.copilot.chat.advanced.inlineChat2",
 				"disambiguation": [
 					{
 						"category": "unknown",
@@ -1410,13 +1410,13 @@
 			{
 				"id": "darbot.notebook",
 				"name": "GitHubCopilot",
-				"fullName": "Darbot Copilot",
+				"fullName": "Darbot SWE",
 				"description": "%copilot.description%",
 				"isDefault": true,
 				"locations": [
 					"notebook"
 				],
-				"when": "!config.inlineChat.enableV2 && !config.darbot.chat.advanced.inlineChat2",
+				"when": "!config.inlineChat.enableV2 && !config.github.copilot.chat.advanced.inlineChat2",
 				"commands": [
 					{
 						"name": "fix",
@@ -1431,7 +1431,7 @@
 			{
 				"id": "darbot.notebookEditorAgent",
 				"name": "GitHubCopilot",
-				"fullName": "Darbot Copilot",
+				"fullName": "Darbot SWE",
 				"description": "%copilot.description%",
 				"isDefault": true,
 				"locations": [
@@ -1545,13 +1545,13 @@
 						"name": "semanticSearch",
 						"description": "%copilot.workspace.semanticSearch.description%",
 						"sampleRequest": "%copilot.workspace.semanticSearch.sampleRequest%",
-						"when": "config.darbot.semanticSearch.enabled"
+						"when": "config.github.copilot.semanticSearch.enabled"
 					},
 					{
 						"name": "setupTests",
 						"description": "%copilot.vscode.setupTests.description%",
 						"sampleRequest": "%copilot.vscode.setupTests.sampleRequest%",
-						"when": "config.darbot.chat.setupTests.enabled",
+						"when": "config.github.copilot.chat.setupTests.enabled",
 						"disambiguation": [
 							{
 								"category": "set_up_tests",
@@ -1603,7 +1603,7 @@
 						"name": "startDebugging",
 						"description": "%copilot.vscode.startDebugging.description%",
 						"sampleRequest": "%copilot.vscode.startDebugging.sampleRequest%",
-						"when": "config.darbot.chat.startDebugging.enabled"
+						"when": "config.github.copilot.chat.startDebugging.enabled"
 					}
 				]
 			},
@@ -1715,7 +1715,7 @@
 		],
 		"interactiveSession": [
 			{
-				"label": "Darbot Copilot",
+				"label": "Darbot SWE",
 				"id": "copilot",
 				"icon": "",
 				"when": "!darbot.interactiveSession.disabled"
@@ -1731,43 +1731,43 @@
 		"chatViewsWelcome": [
 			{
 				"icon": "$(copilot-large)",
-				"title": "Ask Copilot",
+				"title": "Ask Darbot SWE",
 				"content": "%darbot.viewsWelcome.signIn%",
 				"when": "!github.copilot-chat.activated && !darbot.offline && !darbot.interactiveSession.individual.expired && !darbot.interactiveSession.enterprise.disabled && !darbot.interactiveSession.contactSupport && !darbot.interactiveSession.chatDisabled && !darbot.interactiveSession.switchToReleaseChannel"
 			},
 			{
 				"icon": "$(copilot-large)",
-				"title": "Ask Copilot",
+				"title": "Ask Darbot SWE",
 				"content": "%darbot.viewsWelcome.individual.expired%",
 				"when": "darbot.interactiveSession.individual.expired"
 			},
 			{
 				"icon": "$(copilot-large)",
-				"title": "Ask Copilot",
+				"title": "Ask Darbot SWE",
 				"content": "%darbot.viewsWelcome.enterprise%",
 				"when": "darbot.interactiveSession.enterprise.disabled"
 			},
 			{
 				"icon": "$(copilot-large)",
-				"title": "Ask Copilot",
+				"title": "Ask Darbot SWE",
 				"content": "%darbot.viewsWelcome.offline%",
 				"when": "darbot.offline"
 			},
 			{
 				"icon": "$(copilot-large)",
-				"title": "Ask Copilot",
+				"title": "Ask Darbot SWE",
 				"content": "%darbot.viewsWelcome.contactSupport%",
 				"when": "darbot.interactiveSession.contactSupport"
 			},
 			{
 				"icon": "$(copilot-large)",
-				"title": "Ask Copilot",
+				"title": "Ask Darbot SWE",
 				"content": "%darbot.viewsWelcome.chatDisabled%",
 				"when": "darbot.interactiveSession.chatDisabled"
 			},
 			{
 				"icon": "$(copilot-large)",
-				"title": "Ask Copilot",
+				"title": "Ask Darbot SWE",
 				"content": "%darbot.viewsWelcome.switchToReleaseChannel%",
 				"when": "darbot.interactiveSession.switchToReleaseChannel"
 			}
@@ -1812,7 +1812,7 @@
 			{
 				"command": "darbot.chat.review",
 				"title": "%darbot.command.reviewAndComment%",
-				"enablement": "config.darbot.chat.reviewSelection.enabled && !darbot.interactiveSession.disabled",
+				"enablement": "config.github.copilot.chat.reviewSelection.enabled && !darbot.interactiveSession.disabled",
 				"category": "Chat"
 			},
 			{
@@ -1917,7 +1917,7 @@
 				"command": "darbot.chat.openUserPreferences",
 				"title": "%darbot.command.openUserPreferences%",
 				"category": "Chat",
-				"enablement": "config.darbot.chat.enableUserPreferences"
+				"enablement": "config.github.copilot.chat.enableUserPreferences"
 			},
 			{
 				"command": "darbot.chat.review.markUnhelpful",
@@ -2044,7 +2044,7 @@
 			{
 				"command": "darbot.debug.inlineEdit.reportNotebookNESIssue",
 				"title": "%darbot.command.inlineEdit.reportNotebookNESIssue%",
-				"enablement": "config.darbot.chat.advanced.notebook.alternativeNESFormat.enabled || darbot.chat.enableEnhancedNotebookNES",
+				"enablement": "config.github.copilot.chat.advanced.notebook.alternativeNESFormat.enabled || darbot.chat.enableEnhancedNotebookNES",
 				"category": "Developer"
 			},
 			{
@@ -2057,7 +2057,7 @@
 				"command": "darbot.debug.generateConfiguration",
 				"title": "%darbot.command.generateConfiguration%",
 				"category": "Chat",
-				"enablement": "config.darbot.chat.startDebugging.enabled",
+				"enablement": "config.github.copilot.chat.startDebugging.enabled",
 				"tags": [
 					"experimental"
 				]
@@ -2097,7 +2097,7 @@
 			},
 			{
 				"command": "darbot.chat.startCopilotDebugCommand",
-				"title": "Start Copilot Debug"
+				"title": "Start Darbot SWE Debug"
 			},
 			{
 				"command": "darbot.chat.clearTemporalContext",
@@ -2211,25 +2211,25 @@
 		],
 		"configuration": [
 			{
-				"title": "Darbot Copilot Chat",
+				"title": "Darbot SWE Chat",
 				"id": "stable",
 				"properties": {
-					"darbot.chat.codeGeneration.useInstructionFiles": {
+					"github.copilot.chat.codeGeneration.useInstructionFiles": {
 						"type": "boolean",
 						"default": true,
 						"markdownDescription": "%darbot.config.codeGeneration.useInstructionFiles%"
 					},
-					"darbot.editor.enableCodeActions": {
+					"github.copilot.editor.enableCodeActions": {
 						"type": "boolean",
 						"default": true,
 						"description": "%darbot.config.enableCodeActions%"
 					},
-					"darbot.renameSuggestions.triggerAutomatically": {
+					"github.copilot.renameSuggestions.triggerAutomatically": {
 						"type": "boolean",
 						"default": true,
 						"description": "%darbot.config.renameSuggestions.triggerAutomatically%"
 					},
-					"darbot.chat.localeOverride": {
+					"github.copilot.chat.localeOverride": {
 						"type": "string",
 						"enum": [
 							"auto",
@@ -2268,7 +2268,7 @@
 						"default": "auto",
 						"markdownDescription": "%darbot.config.localeOverride%"
 					},
-					"darbot.chat.terminalChatLocation": {
+					"github.copilot.chat.terminalChatLocation": {
 						"type": "string",
 						"default": "chatView",
 						"markdownDescription": "%darbot.config.terminalChatLocation%",
@@ -2283,17 +2283,17 @@
 							"terminal"
 						]
 					},
-					"darbot.chat.scopeSelection": {
+					"github.copilot.chat.scopeSelection": {
 						"type": "boolean",
 						"default": false,
 						"markdownDescription": "%darbot.config.scopeSelection%"
 					},
-					"darbot.chat.useProjectTemplates": {
+					"github.copilot.chat.useProjectTemplates": {
 						"type": "boolean",
 						"default": true,
 						"markdownDescription": "%darbot.config.useProjectTemplates%"
 					},
-					"darbot.nextEditSuggestions.enabled": {
+					"github.copilot.nextEditSuggestions.enabled": {
 						"type": "boolean",
 						"default": false,
 						"tags": [
@@ -2303,7 +2303,7 @@
 						"markdownDescription": "%darbot.nextEditSuggestions.enabled%",
 						"scope": "language-overridable"
 					},
-					"darbot.nextEditSuggestions.fixes": {
+					"github.copilot.nextEditSuggestions.fixes": {
 						"type": "boolean",
 						"default": true,
 						"tags": [
@@ -2313,7 +2313,7 @@
 						"markdownDescription": "%darbot.nextEditSuggestions.fixes%",
 						"scope": "language-overridable"
 					},
-					"darbot.nextEditSuggestions.allowWhitespaceOnlyChanges": {
+					"github.copilot.nextEditSuggestions.allowWhitespaceOnlyChanges": {
 						"type": "boolean",
 						"default": true,
 						"tags": [
@@ -2323,17 +2323,17 @@
 						"markdownDescription": "%darbot.nextEditSuggestions.allowWhitespaceOnlyChanges%",
 						"scope": "language-overridable"
 					},
-					"darbot.chat.agent.autoFix": {
+					"github.copilot.chat.agent.autoFix": {
 						"type": "boolean",
 						"default": true,
 						"description": "%darbot.config.autoFix%"
 					},
-					"darbot.chat.customInstructionsInSystemMessage": {
+					"github.copilot.chat.customInstructionsInSystemMessage": {
 						"type": "boolean",
 						"default": true,
 						"description": "%darbot.config.customInstructionsInSystemMessage%"
 					},
-					"darbot.chat.agent.currentEditorContext.enabled": {
+					"github.copilot.chat.agent.currentEditorContext.enabled": {
 						"type": "boolean",
 						"default": true,
 						"description": "%darbot.config.agent.currentEditorContext.enabled%"
@@ -2344,7 +2344,7 @@
 				"title": "Preview",
 				"id": "preview",
 				"properties": {
-					"darbot.chat.startDebugging.enabled": {
+					"github.copilot.chat.startDebugging.enabled": {
 						"type": "boolean",
 						"default": true,
 						"markdownDescription": "%darbot.config.startDebugging.enabled%",
@@ -2352,7 +2352,7 @@
 							"preview"
 						]
 					},
-					"darbot.chat.reviewAgent.enabled": {
+					"github.copilot.chat.reviewAgent.enabled": {
 						"type": "boolean",
 						"default": true,
 						"description": "%darbot.config.reviewAgent.enabled%",
@@ -2360,7 +2360,7 @@
 							"preview"
 						]
 					},
-					"darbot.chat.reviewSelection.enabled": {
+					"github.copilot.chat.reviewSelection.enabled": {
 						"type": "boolean",
 						"default": true,
 						"description": "%darbot.config.reviewSelection.enabled%",
@@ -2368,7 +2368,7 @@
 							"preview"
 						]
 					},
-					"darbot.chat.reviewSelection.instructions": {
+					"github.copilot.chat.reviewSelection.instructions": {
 						"type": "array",
 						"items": {
 							"oneOf": [
@@ -2439,7 +2439,7 @@
 							"preview"
 						]
 					},
-					"darbot.chat.copilotDebugCommand.enabled": {
+					"github.copilot.chat.copilotDebugCommand.enabled": {
 						"type": "boolean",
 						"default": true,
 						"tags": [
@@ -2447,7 +2447,7 @@
 						],
 						"description": "%darbot.chat.copilotDebugCommand.enabled%"
 					},
-					"darbot.chat.codesearch.enabled": {
+					"github.copilot.chat.codesearch.enabled": {
 						"type": "boolean",
 						"default": false,
 						"tags": [
@@ -2455,7 +2455,7 @@
 						],
 						"markdownDescription": "%darbot.config.codesearch.enabled%"
 					},
-					"darbot.chat.byok.ollamaEndpoint": {
+					"github.copilot.chat.byok.ollamaEndpoint": {
 						"type": "string",
 						"default": "http://localhost:11434",
 						"tags": [
@@ -2469,7 +2469,7 @@
 				"title": "Experimental",
 				"id": "experimental",
 				"properties": {
-					"darbot.chat.agent.thinkingTool": {
+					"github.copilot.chat.agent.thinkingTool": {
 						"type": "boolean",
 						"default": false,
 						"tags": [
@@ -2477,7 +2477,7 @@
 						],
 						"markdownDescription": "%darbot.config.agent.thinkingTool%"
 					},
-					"darbot.chat.imageUpload.enabled": {
+					"github.copilot.chat.imageUpload.enabled": {
 						"type": "boolean",
 						"default": true,
 						"tags": [
@@ -2486,7 +2486,7 @@
 						],
 						"markdownDescription": "%darbot.config.imageUpload.enabled%"
 					},
-					"darbot.chat.edits.suggestRelatedFilesFromGitHistory": {
+					"github.copilot.chat.edits.suggestRelatedFilesFromGitHistory": {
 						"type": "boolean",
 						"default": true,
 						"tags": [
@@ -2494,7 +2494,7 @@
 						],
 						"markdownDescription": "%darbot.config.edits.suggestRelatedFilesFromGitHistory%"
 					},
-					"darbot.chat.edits.suggestRelatedFilesForTests": {
+					"github.copilot.chat.edits.suggestRelatedFilesForTests": {
 						"type": "boolean",
 						"default": true,
 						"tags": [
@@ -2502,7 +2502,7 @@
 						],
 						"markdownDescription": "%darbot.chat.edits.suggestRelatedFilesForTests%"
 					},
-					"darbot.chat.codeGeneration.instructions": {
+					"github.copilot.chat.codeGeneration.instructions": {
 						"markdownDeprecationMessage": "%darbot.config.codeGeneration.instructions.deprecated%",
 						"type": "array",
 						"items": {
@@ -2574,7 +2574,7 @@
 							"experimental"
 						]
 					},
-					"darbot.chat.testGeneration.instructions": {
+					"github.copilot.chat.testGeneration.instructions": {
 						"markdownDeprecationMessage": "%darbot.config.testGeneration.instructions.deprecated%",
 						"type": "array",
 						"items": {
@@ -2643,7 +2643,7 @@
 							"experimental"
 						]
 					},
-					"darbot.chat.commitMessageGeneration.instructions": {
+					"github.copilot.chat.commitMessageGeneration.instructions": {
 						"type": "array",
 						"items": {
 							"oneOf": [
@@ -2705,7 +2705,7 @@
 							"experimental"
 						]
 					},
-					"darbot.chat.pullRequestDescriptionGeneration.instructions": {
+					"github.copilot.chat.pullRequestDescriptionGeneration.instructions": {
 						"type": "array",
 						"items": {
 							"oneOf": [
@@ -2767,7 +2767,7 @@
 							"experimental"
 						]
 					},
-					"darbot.chat.generateTests.codeLens": {
+					"github.copilot.chat.generateTests.codeLens": {
 						"type": "boolean",
 						"default": false,
 						"description": "%darbot.config.generateTests.codeLens%",
@@ -2775,7 +2775,7 @@
 							"experimental"
 						]
 					},
-					"darbot.chat.edits.temporalContext.enabled": {
+					"github.copilot.chat.edits.temporalContext.enabled": {
 						"type": "boolean",
 						"default": false,
 						"description": "%darbot.chat.edits.temporalContext.enabled%",
@@ -2784,7 +2784,7 @@
 							"onExp"
 						]
 					},
-					"darbot.chat.editor.temporalContext.enabled": {
+					"github.copilot.chat.editor.temporalContext.enabled": {
 						"type": "boolean",
 						"default": false,
 						"description": "%darbot.chat.editor.temporalContext.enabled%",
@@ -2793,7 +2793,7 @@
 							"onExp"
 						]
 					},
-					"darbot.chat.setupTests.enabled": {
+					"github.copilot.chat.setupTests.enabled": {
 						"type": "boolean",
 						"default": true,
 						"markdownDescription": "%darbot.config.setupTests.enabled%",
@@ -2801,7 +2801,7 @@
 							"experimental"
 						]
 					},
-					"darbot.chat.languageContext.typescript.enabled": {
+					"github.copilot.chat.languageContext.typescript.enabled": {
 						"type": "boolean",
 						"default": false,
 						"scope": "resource",
@@ -2811,7 +2811,7 @@
 						],
 						"markdownDescription": "%darbot.chat.languageContext.typescript.enabled%"
 					},
-					"darbot.chat.languageContext.typescript.items": {
+					"github.copilot.chat.languageContext.typescript.items": {
 						"type": "string",
 						"enum": [
 							"minimal",
@@ -2827,7 +2827,7 @@
 						],
 						"markdownDescription": "%darbot.chat.languageContext.typescript.items%"
 					},
-					"darbot.chat.languageContext.typescript.includeDocumentation": {
+					"github.copilot.chat.languageContext.typescript.includeDocumentation": {
 						"type": "boolean",
 						"default": false,
 						"scope": "resource",
@@ -2837,7 +2837,7 @@
 						],
 						"markdownDescription": "%darbot.chat.languageContext.typescript.includeDocumentation%"
 					},
-					"darbot.chat.languageContext.typescript.cacheTimeout": {
+					"github.copilot.chat.languageContext.typescript.cacheTimeout": {
 						"type": "number",
 						"default": 500,
 						"scope": "resource",
@@ -2847,7 +2847,7 @@
 						],
 						"markdownDescription": "%darbot.chat.languageContext.typescript.cacheTimeout%"
 					},
-					"darbot.chat.languageContext.fix.typescript.enabled": {
+					"github.copilot.chat.languageContext.fix.typescript.enabled": {
 						"type": "boolean",
 						"default": false,
 						"scope": "resource",
@@ -2857,7 +2857,7 @@
 						],
 						"markdownDescription": "%darbot.chat.languageContext.fix.typescript.enabled%"
 					},
-					"darbot.chat.languageContext.inline.typescript.enabled": {
+					"github.copilot.chat.languageContext.inline.typescript.enabled": {
 						"type": "boolean",
 						"default": false,
 						"scope": "resource",
@@ -2867,7 +2867,7 @@
 						],
 						"markdownDescription": "%darbot.chat.languageContext.inline.typescript.enabled%"
 					},
-					"darbot.chat.newWorkspaceCreation.enabled": {
+					"github.copilot.chat.newWorkspaceCreation.enabled": {
 						"type": "boolean",
 						"default": true,
 						"tags": [
@@ -2875,7 +2875,7 @@
 						],
 						"description": "%darbot.config.newWorkspaceCreation.enabled%"
 					},
-					"darbot.chat.newWorkspace.useContext7": {
+					"github.copilot.chat.newWorkspace.useContext7": {
 						"type": "boolean",
 						"default": false,
 						"tags": [
@@ -2883,7 +2883,7 @@
 						],
 						"markdownDescription": "%darbot.config.newWorkspace.useContext7%"
 					},
-					"darbot.chat.notebook.followCellExecution.enabled": {
+					"github.copilot.chat.notebook.followCellExecution.enabled": {
 						"type": "boolean",
 						"default": false,
 						"tags": [
@@ -2891,7 +2891,7 @@
 						],
 						"description": "%darbot.config.notebook.followCellExecution%"
 					},
-					"darbot.chat.notebook.enhancedNextEditSuggestions.enabled": {
+					"github.copilot.chat.notebook.enhancedNextEditSuggestions.enabled": {
 						"type": "boolean",
 						"default": false,
 						"tags": [
@@ -2900,7 +2900,7 @@
 						],
 						"description": "%darbot.config.notebook.enhancedNextEditSuggestions%"
 					},
-					"darbot.chat.summarizeAgentConversationHistory.enabled": {
+					"github.copilot.chat.summarizeAgentConversationHistory.enabled": {
 						"type": "boolean",
 						"default": true,
 						"tags": [
@@ -2908,7 +2908,7 @@
 						],
 						"description": "%darbot.config.summarizeAgentConversationHistory.enabled%"
 					},
-					"darbot.chat.virtualTools.threshold": {
+					"github.copilot.chat.virtualTools.threshold": {
 						"type": "number",
 						"minimum": 0,
 						"maximum": 128,
@@ -2918,7 +2918,7 @@
 						],
 						"markdownDescription": "%darbot.config.virtualTools.threshold%"
 					},
-					"darbot.chat.azureModels": {
+					"github.copilot.chat.azureModels": {
 						"type": "object",
 						"default": {},
 						"tags": [
@@ -2969,7 +2969,7 @@
 						},
 						"markdownDescription": "Configure custom Azure OpenAI models. Each key should be a unique model ID, and the value should be an object with model configuration including name, url, toolCalling, vision, maxInputTokens, and maxOutputTokens properties."
 					},
-					"darbot.chat.customOAIModels": {
+					"github.copilot.chat.customOAIModels": {
 						"type": "object",
 						"default": {},
 						"tags": [
@@ -3039,7 +3039,7 @@
 						},
 						"markdownDescription": "Configure custom OpenAI-compatible models. Each key should be a unique model ID, and the value should be an object with model configuration including name, url, toolCalling, vision, maxInputTokens, and maxOutputTokens properties."
 					},
-					"darbot.chat.alternateGptPrompt.enabled": {
+					"github.copilot.chat.alternateGptPrompt.enabled": {
 						"type": "boolean",
 						"default": false,
 						"tags": [
@@ -3047,7 +3047,7 @@
 						],
 						"description": "%darbot.config.alternateGptPrompt.enabled%"
 					},
-					"darbot.chat.gpt5AlternatePrompt": {
+					"github.copilot.chat.gpt5AlternatePrompt": {
 						"type": "string",
 						"default": "default",
 						"tags": [
@@ -3055,7 +3055,7 @@
 						],
 						"description": "%darbot.config.gpt5AlternatePrompt%"
 					},
-					"darbot.chat.gpt5CodexAlternatePrompt": {
+					"github.copilot.chat.gpt5CodexAlternatePrompt": {
 						"type": "string",
 						"default": "codex",
 						"tags": [
@@ -3068,7 +3068,7 @@
 						],
 						"description": "%darbot.config.gpt5CodexAlternatePrompt%"
 					},
-					"darbot.chat.grokCodeAlternatePrompt": {
+					"github.copilot.chat.grokCodeAlternatePrompt": {
 						"type": "string",
 						"default": "default",
 						"tags": [
@@ -3076,7 +3076,7 @@
 						],
 						"description": "%darbot.config.grokCodeAlternatePrompt%"
 					},
-					"darbot.chat.claudeSonnet45AlternatePrompt": {
+					"github.copilot.chat.claudeSonnet45AlternatePrompt": {
 						"type": "string",
 						"default": "default",
 						"tags": [
@@ -3084,7 +3084,7 @@
 						],
 						"description": "%darbot.config.claudeSonnet45AlternatePrompt%"
 					},
-					"darbot.chat.useResponsesApi": {
+					"github.copilot.chat.useResponsesApi": {
 						"type": "boolean",
 						"default": false,
 						"markdownDescription": "%darbot.config.useResponsesApi%",
@@ -3093,7 +3093,7 @@
 							"onExp"
 						]
 					},
-					"darbot.chat.responsesApiReasoningEffort": {
+					"github.copilot.chat.responsesApiReasoningEffort": {
 						"type": "string",
 						"default": "default",
 						"markdownDescription": "%darbot.config.responsesApiReasoningEffort%",
@@ -3108,7 +3108,7 @@
 							"default"
 						]
 					},
-					"darbot.chat.responsesApiReasoningSummary": {
+					"github.copilot.chat.responsesApiReasoningSummary": {
 						"type": "string",
 						"default": "detailed",
 						"markdownDescription": "%darbot.config.responsesApiReasoningSummary%",
@@ -3121,7 +3121,7 @@
 							"detailed"
 						]
 					},
-					"darbot.chat.executePrompt.enabled": {
+					"github.copilot.chat.executePrompt.enabled": {
 						"type": "boolean",
 						"default": false,
 						"markdownDescription": "%darbot.config.executePrompt.enabled%",
@@ -3164,12 +3164,12 @@
 				},
 				{
 					"command": "darbot.chat.notebook.enableFollowCellExecution",
-					"when": "config.darbot.chat.notebook.followCellExecution.enabled && !darbot.notebookFollowInSessionEnabled && darbot.notebookAgentModeUsage && !config.notebook.globalToolbar",
+					"when": "config.github.copilot.chat.notebook.followCellExecution.enabled && !darbot.notebookFollowInSessionEnabled && darbot.notebookAgentModeUsage && !config.notebook.globalToolbar",
 					"group": "navigation@10"
 				},
 				{
 					"command": "darbot.chat.notebook.disableFollowCellExecution",
-					"when": "config.darbot.chat.notebook.followCellExecution.enabled && darbot.notebookFollowInSessionEnabled && darbot.notebookAgentModeUsage && !config.notebook.globalToolbar",
+					"when": "config.github.copilot.chat.notebook.followCellExecution.enabled && darbot.notebookFollowInSessionEnabled && darbot.notebookAgentModeUsage && !config.notebook.globalToolbar",
 					"group": "navigation@10"
 				},
 				{
@@ -3193,7 +3193,7 @@
 				},
 				{
 					"command": "darbot.chat.review",
-					"when": "config.darbot.chat.reviewSelection.enabled && !darbot.interactiveSession.disabled && resourceScheme != 'vscode-chat-code-block'",
+					"when": "config.github.copilot.chat.reviewSelection.enabled && !darbot.interactiveSession.disabled && resourceScheme != 'vscode-chat-code-block'",
 					"group": "copilotAction@2"
 				},
 				{
@@ -3587,18 +3587,18 @@
 				{
 					"command": "darbot.chat.review.changes",
 					"group": "navigation",
-					"when": "config.darbot.chat.reviewAgent.enabled && darbot.chat.reviewDiff.enabled && scmProvider == git && scmProviderRootUri in darbot.chat.reviewDiff.enabledRootUris"
+					"when": "config.github.copilot.chat.reviewAgent.enabled && darbot.chat.reviewDiff.enabled && scmProvider == git && scmProviderRootUri in darbot.chat.reviewDiff.enabledRootUris"
 				}
 			],
 			"scm/resourceGroup/context": [
 				{
 					"command": "darbot.chat.review.stagedChanges",
-					"when": "config.darbot.chat.reviewAgent.enabled && darbot.chat.reviewDiff.enabled && scmProvider == git && scmResourceGroup == index",
+					"when": "config.github.copilot.chat.reviewAgent.enabled && darbot.chat.reviewDiff.enabled && scmProvider == git && scmResourceGroup == index",
 					"group": "inline@-3"
 				},
 				{
 					"command": "darbot.chat.review.unstagedChanges",
-					"when": "config.darbot.chat.reviewAgent.enabled && darbot.chat.reviewDiff.enabled && scmProvider == git && scmResourceGroup == workingTree",
+					"when": "config.github.copilot.chat.reviewAgent.enabled && darbot.chat.reviewDiff.enabled && scmProvider == git && scmResourceGroup == workingTree",
 					"group": "inline@-3"
 				}
 			],
@@ -3611,12 +3611,12 @@
 				{
 					"command": "darbot.chat.review.stagedFileChange",
 					"group": "3_copilot",
-					"when": "config.darbot.chat.reviewAgent.enabled && darbot.chat.reviewDiff.enabled && scmProvider == git && scmResourceGroup == index"
+					"when": "config.github.copilot.chat.reviewAgent.enabled && darbot.chat.reviewDiff.enabled && scmProvider == git && scmResourceGroup == index"
 				},
 				{
 					"command": "darbot.chat.review.unstagedFileChange",
 					"group": "3_copilot",
-					"when": "config.darbot.chat.reviewAgent.enabled && darbot.chat.reviewDiff.enabled && scmProvider == git && scmResourceGroup == workingTree"
+					"when": "config.github.copilot.chat.reviewAgent.enabled && darbot.chat.reviewDiff.enabled && scmProvider == git && scmResourceGroup == workingTree"
 				}
 			],
 			"scm/inputBox": [
@@ -3636,7 +3636,7 @@
 				{
 					"command": "darbot.debug.generateConfiguration",
 					"group": "z_commands",
-					"when": "config.darbot.chat.startDebugging.enabled"
+					"when": "config.github.copilot.chat.startDebugging.enabled"
 				}
 			],
 			"issue/reporter": [
@@ -3644,7 +3644,7 @@
 					"command": "darbot.report"
 				}
 			],
-			"darbot.chat.debug.filter": [
+			"github.copilot.chat.debug.filter": [
 				{
 					"command": "darbot.chat.debug.showElements",
 					"when": "darbot.chat.debug.elementsHidden",
@@ -3679,12 +3679,12 @@
 			"notebook/toolbar": [
 				{
 					"command": "darbot.chat.notebook.enableFollowCellExecution",
-					"when": "config.darbot.chat.notebook.followCellExecution.enabled && !darbot.notebookFollowInSessionEnabled && darbot.notebookAgentModeUsage && config.notebook.globalToolbar",
+					"when": "config.github.copilot.chat.notebook.followCellExecution.enabled && !darbot.notebookFollowInSessionEnabled && darbot.notebookAgentModeUsage && config.notebook.globalToolbar",
 					"group": "navigation/execute@15"
 				},
 				{
 					"command": "darbot.chat.notebook.disableFollowCellExecution",
-					"when": "config.darbot.chat.notebook.followCellExecution.enabled && darbot.notebookFollowInSessionEnabled && darbot.notebookAgentModeUsage && config.notebook.globalToolbar",
+					"when": "config.github.copilot.chat.notebook.followCellExecution.enabled && darbot.notebookFollowInSessionEnabled && darbot.notebookAgentModeUsage && config.notebook.globalToolbar",
 					"group": "navigation/execute@15"
 				}
 			],
@@ -3854,10 +3854,20 @@
 		"walkthroughs": [
 			{
 				"id": "copilotWelcome",
+				"icon": "assets/copilot.png",
 				"title": "%darbot.walkthrough.title%",
 				"description": "%darbot.walkthrough.description%",
 				"when": "!isWeb",
 				"steps": [
+					{
+						"id": "darbot.introduction",
+						"title": "Meet Darbot SWE",
+						"description": "Your Darbot coding companion inside Visual Studio Code. Explore chat, agent mode, inline edits, and code review using the steps below.",
+						"media": {
+							"image": "assets/darbot.png",
+							"altText": "Darbot ghost logo with a magenta and cyan outline, visor, globe, and lightning bolt"
+						}
+					},
 					{
 						"id": "copilot.setup.signIn",
 						"title": "%darbot.walkthrough.setup.signIn.title%",
@@ -4029,7 +4039,7 @@
 				"name": "claude",
 				"displayName": "Claude Code",
 				"description": "The Claude Code agent",
-				"when": "config.darbot.chat.advanced.claudeCode.enabled",
+				"when": "config.github.copilot.chat.advanced.claudeCode.enabled",
 				"capabilities": {
 					"supportsFileAttachments": true,
 					"supportsToolAttachments": false

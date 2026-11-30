@@ -1,5 +1,7 @@
 node_modules
 dist
+.build/**
+website/**
 coverage
 lint-staged.config.js
 vite.config.ts
